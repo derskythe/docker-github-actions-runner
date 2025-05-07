@@ -25,33 +25,28 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          [ ubuntu-jammy, ubuntu-focal, ubuntu-bionic, debian-bullseye, debian-sid ]
+         [ ubuntu-noble, ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-bookworm ]
         include:
+          - os: ubuntu-noble
+            distro: ubuntu
+            codename: noble
+            docker-codename: noble
           - os: ubuntu-jammy
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-            distro-version: 22.04
           - os: ubuntu-focal
             distro: ubuntu
             codename: focal
             docker-codename: focal
-            distro-version: 20.04
-          - os: ubuntu-bionic
-            distro: ubuntu
-            codename: bionic
-            docker-codename: bionic
-            distro-version: 18.04
           - os: debian-bullseye
             distro: debian
             codename: bullseye
             docker-codename: bullseye
-            distro-version: 11
-          - os: debian-sid
+          - os: debian-bookworm
             distro: debian
-            codename: sid
-            docker-codename: bullseye
-            distro-version: 10
+            codename: bookworm
+            docker-codename: bookworm
     environment:
       name: Builder
     env:
