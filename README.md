@@ -7,9 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=plastic)](https://opensource.org/licenses/MIT)
 ![Docker Pulls](https://img.shields.io/docker/pulls/derskythe/github-runner?style=plastic&logo=docker&cacheSeconds=64000&link=https%3A%2F%2Fhub.docker.com%2Frepository%2Fdocker%2Fderskythe%2Fgithub-runner)
 
-# Docker Github Actions Runner
+# Docker GitHub Actions Runner
 
-This will run the [new self-hosted github actions runners](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/hosting-your-own-runners).
+This will run the [new self-hosted GitHub Actions Runners](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/hosting-your-own-runners).
 
 This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 
@@ -25,13 +25,12 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 
 ## Supported OS
 
-| **Distro** | **Version**                | **Latest build status**                                                                                                                                              |
-|:----------:|:----------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| Ubuntu     |     Noble (24.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-noble?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)    |
-| Ubuntu     |     Jammy (22.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)    |
-| Ubuntu     |     Focal (20.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-focal?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)    |
-| Debian     |     Bookworm (12)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bookworm?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
-| Debian     |     Bullseye (11)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bullseye?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
+| **Distro**  |        **Version**        |                                                                                 **Latest build status**                                                                                  |
+|:-----------:|:-------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|   Ubuntu    |       Noble (24.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-noble?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)   |
+|   Ubuntu    |       Jammy (22.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)   |
+|   Debian    |       Bookworm (12)       | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bookworm?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
+|   Debian    |       Bullseye (11)       | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bullseye?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
 
 ### Supported architectures
 
@@ -59,7 +58,7 @@ The tag consists entirely of the following parts:
 
 ## Token Scope
 
-Creating GitHub personal access token (PAT) for using by self-hosted runner make sure the following scopes are selected:
+Creating a GitHub personal access token (PAT) for using by self-hosted runner makes sure the following scopes are selected:
 
 > - [x] repo (all)
 > - [ ] admin:org (all) (mandatory for organization-wide runner)
@@ -156,8 +155,8 @@ The runner user is `runner` with uid `1001` and gid `121`
 If you'd like to run the whole container as non-root:
 
 - Set the environment variable RUN_AS_ROOT to false
-- Ensure RUNNER_WORKDIR is either not provided (`/_work` by default) or permissions are correct. the runner user cannot change a directories permissions in entrypoint.sh that it does not have access to
-- Add `-u runner` or `-u 1001` to the docker command. In k8s this would be `securityContext.runAsUser`. Nomad, etc would all do this differently.
+- Ensure RUNNER_WORKDIR is either not provided (`/_work` by default) or permissions are correct. the runner user cannot change a directory permission in entrypoint.sh that it does not have access to
+- Add `-u runner` or `-u 1001` to the docker command. In k8s this would be `securityContext.runAsUser`. Nomad, etc. would all do this differently.
 
 ---
 
@@ -304,9 +303,9 @@ spec:
 
 ### Automatically Getting A Token
 
-A runner token can be automatically acquired at runtime if `ACCESS_TOKEN` (a GitHub personal access token) is a supplied. This uses the [GitHub Actions API](https://developer.github.com/v3/actions/self_hosted_runners/#create-a-registration-token). e.g.:
+A runner token can be automatically acquired at runtime if `ACCESS_TOKEN` (a GitHub personal access token) is supplied. This uses the [GitHub Actions API](https://developer.github.com/v3/actions/self_hosted_runners/#create-a-registration-token). e.g.:
 
-```pwsh
+```bash
 docker run -d --restart always --name github-runner \
   -e ACCESS_TOKEN="footoken" \
   -e RUNNER_NAME="foo-runner" \
@@ -324,7 +323,7 @@ docker run -d --restart always --name github-runner \
 
 ### Enterprise Scope
 
-```pwsh
+```bash
 docker run -d --restart always --name github-runner \
   -e ACCESS_TOKEN="footoken" \
   -e RUNNER_NAME="foo-runner" \
@@ -342,7 +341,7 @@ docker run -d --restart always --name github-runner \
 
 ### Org Runner
 
-```pwsh
+```bash
 docker run -d --restart always --name github-runner \
   -e RUNNER_NAME_PREFIX="myrunner" \
   -e ACCESS_TOKEN="footoken" \
@@ -361,7 +360,7 @@ docker run -d --restart always --name github-runner \
 
 ### Per-Repo Runner
 
-```pwsh
+```bash
 docker run -d --restart always --name github-runner \
   -e REPO_URL="https://github.com/username/repo" \
   -e RUNNER_NAME="foo-runner" \
@@ -377,7 +376,7 @@ docker run -d --restart always --name github-runner \
 
 ### Shell Wrapper
 
-```pwsh
+```bash
 function github-runner {
 name=github-runner-${1//\//-}
 org=$(dirname $1)
@@ -405,7 +404,7 @@ github-runner your-account/some-other-repo ARGHANOTHERGITHUBACTIONSTOKEN ubuntu-
 
 This can be propagated to all other approaches
 
-```pwsh
+```bash
 # per repo
 docker run -d --restart always --name github-runner \
   -e REPO_URL="https://github.com/username/repo" \
@@ -424,9 +423,9 @@ docker run -d --restart always --name github-runner \
 
 ### Proxy Support
 
-To run the github runners behind a proxy, you need to pass the proxy parameters [required for the GitHub Runner](https://docs.github.com/en/actions/hosting-your-own-runners/using-a-proxy-server-with-self-hosted-runners) as environment variables. Note: The `http://` as prefix is required by the GitHub Runner.
+To run the GitHub runners behind a proxy, you need to pass the proxy parameters [required for the GitHub Runner](https://docs.github.com/en/actions/hosting-your-own-runners/using-a-proxy-server-with-self-hosted-runners) as environment variables. Note: The `http://` as prefix is required by the GitHub Runner.
 
-```pwsh
+```bash
 docker run -d --restart always --name github-runner \
   -e https_proxy="http://myproxy:3128" \
   -e http_proxy="http://myproxy:3128" \
@@ -445,13 +444,13 @@ Please read [the contributing guidelines](https://github.com/derskythe/docker-gi
 ## Notes: Security
 
 It is known that environment variables are not safe from exfiltration.
-If you are using this runner make sure that any workflow changes are gated by a verification process (in the actions settings) so that malicious PR's cannot exfiltrate these.
+If you are using this runner, make sure that any workflow changes are gated by a verification process (in the GitHub Actions settings) so that malicious PR's cannot exfiltrate these.
 
 ---
 
 ## Docker Support
 
-Please note that while this runner installs and allows docker, github actions itself does not support using docker from a self hosted runner yet.
+Please note that while this runner installs and allows Docker, GitHub Actions itself does not support using Docker from a self-hosted runner yet.
 For more information:
 
 - <https://github.com/actions/runner/issues/406>
@@ -462,7 +461,7 @@ Also, some GitHub Actions Workflow features, like [Job Services](https://docs.gi
 
 ## Containerd Support
 
-Currently runners [do not support containerd](https://github.com/actions/runner/issues/1265)
+Currently, runners [do not support containerd](https://github.com/actions/runner/issues/1265)
 
 ---
 
@@ -472,37 +471,36 @@ Currently runners [do not support containerd](https://github.com/actions/runner/
 |-------------------|-------------------------|----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
 | `ubuntu noble`    | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-ubuntu-noble/`                    | [ubuntu-noble](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=ubuntu-noble)                                                                                    | This is the latest build from noble (Rebuilt nightly and on master merges). Tags with `-ubuntu-noble` are included and created on [upstream tags](https://github.com/actions/runner/tags).       | Tags without an OS name are included. |
 | `ubuntu jammy`    | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-ubuntu-jammy/`                    | [ubuntu-jammy](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=ubuntu-jammy)                                                                                    | This is the latest build from jammy (Rebuilt nightly and on master merges). Tags with `-ubuntu-jammy` are included and created on [upstream tags](https://github.com/actions/runner/tags).       | Tags without an OS name are included. |
-| `ubuntu focal`    | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+/` `/\d\.\d{3}\.\d+-ubuntu-focal/` | [latest](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=latest) [ubuntu-focal](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=ubuntu-focal) | This is the latest build (Rebuilt nightly and on master merges). Tags with `-ubuntu-focal` are included and created on [upstream tags](https://github.com/actions/runner/tags).                  |                                       |
 | `debian bookworm` | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-debian-bookworm/`                 | [debian-bookworm](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=debian-bookworm)                                                                              | This is the latest build from bookworm (Rebuilt nightly and on master merges). Tags with `-debian-bookworm` are included and created on [upstream tags](https://github.com/actions/runner/tags). |                                       |
 | `debian bullseye` | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-debian-bullseye/`                 | [debian-bullseye](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=debian-bullseye)                                                                              | This is the latest build from bullseye (Rebuilt nightly and on master merges). Tags with `-debian-bullseye` are included and created on [upstream tags](https://github.com/actions/runner/tags). |                                       |
 
 
-These containers are built via Github actions that [copy the dockerfile](https://github.com/derskythe/docker-github-actions-runner/blob/master/.github/workflows/deploy.yml#L47), changing the `FROM` and building to provide simplicity.
+These containers are built via GitHub Actions that [copy the dockerfile](https://github.com/derskythe/docker-github-actions-runner/blob/master/.github/workflows/deploy.yml#L47), changing the `FROM` and building to provide simplicity.
 
 ---
 
 ## Environment Variables
 
-| Environment Variable                  | Description                                                                                                                                                                                                                                                                                                                                                                       |
-|---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `RUN_AS_ROOT`                         | Boolean to run as root. If `true`: will run as root. If `True` and the user is overridden it will error. If any other value it will run as the `runner` user and allow an optional override. Default is `true`                                                                                                                                                                    |
-| `RUNNER_NAME`                         | The name of the runner to use. Supercedes (overrides) `RUNNER_NAME_PREFIX`                                                                                                                                                                                                                                                                                                        |
-| `RUNNER_NAME_PREFIX`                  | A prefix for runner name (See `RANDOM_RUNNER_SUFFIX` for how the full name is generated). Note: will be overridden by `RUNNER_NAME` if provided. Defaults to `github-runner`                                                                                                                                                                                                      |
-| `RANDOM_RUNNER_SUFFIX`                | Boolean to use a randomized runner name suffix (preceeded by `RUNNER_NAME_PREFIX`). Will use a 13 character random string by default. If set to a value other than true it will attempt to use the contents of `/etc/hostname` or fall back to a random string if the file does not exist or is empty. Note: will be overridden by `RUNNER_NAME` if provided. Defaults to `true`. |
-| `ACCESS_TOKEN`                        | A [github PAT](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) to use to generate `RUNNER_TOKEN` dynamically at container start. Not using this requires a valid `RUNNER_TOKEN`                                                                                                                                                      |
-| `APP_ID`                              | The github application ID. Must be paired with `APP_PRIVATE_KEY` and should not be used with `ACCESS_TOKEN` or `RUNNER_TOKEN`                                                                                                                                                                                                                                                     |
-| `APP_PRIVATE_KEY`                     | The github application private key. Must be paired with `APP_ID` and should not be used with `ACCESS_TOKEN` or `RUNNER_TOKEN`                                                                                                                                                                                                                                                     |
-| `APP_LOGIN`                           | The github application login id. Can be paired with `APP_ID` and `APP_PRIVATE_KEY` if default value extracted from `REPO_URL` or `ORG_NAME` is not correct. Note that no default is present when `RUNNER_SCOPE` is 'enterprise'.                                                                                                                                                  |
-| `RUNNER_SCOPE`                        | The scope the runner will be registered on. Valid values are `repo`, `org` and `ent`. For 'org' and 'enterprise', `ACCESS_TOKEN` is required and `REPO_URL` is unnecessary. If 'org', requires `ORG_NAME`; if 'enterprise', requires `ENTERPRISE_NAME`. Default is 'repo'.                                                                                                        |
-| `ORG_NAME`                            | The organization name for the runner to register under. Requires `RUNNER_SCOPE` to be 'org'. No default value.                                                                                                                                                                                                                                                                    |
-| `ENTERPRISE_NAME`                     | The enterprise name for the runner to register under. Requires `RUNNER_SCOPE` to be 'enterprise'. No default value.                                                                                                                                                                                                                                                               |
-| `LABELS`                              | A comma separated string to indicate the labels. Default is 'default'                                                                                                                                                                                                                                                                                                             |
-| `REPO_URL`                            | If using a non-organization runner this is the full repository url to register under such as `https://github.com/derskythe/repo`                                                                                                                                                                                                                                                   |
-| `RUNNER_TOKEN`                        | If not using a PAT for `ACCESS_TOKEN` this will be the runner token provided by the Add Runner UI (a manual process). Note: This token is short lived and will change frequently. `ACCESS_TOKEN` is likely preferred.                                                                                                                                                             |
-| `RUNNER_WORKDIR`                      | The working directory for the runner. Runners on the same host should not share this directory. Default is '/_work'. This must match the source path for the bind-mounted volume at RUNNER_WORKDIR, in order for container actions to access files.                                                                                                                               |
-| `RUNNER_GROUP`                        | Name of the runner group to add this runner to (defaults to the default runner group)                                                                                                                                                                                                                                                                                             |
-| `GITHUB_HOST`                         | Optional URL of the Github Enterprise server e.g github.mycompany.com. Defaults to `github.com`.                                                                                                                                                                                                                                                                                  |
-| `DISABLE_AUTOMATIC_DEREGISTRATION`    | Optional flag to disable signal catching for deregistration. Default is `false`. Any value other than exactly `false` is considered `true`. See [here](https://github.com/myoung34/docker-github-actions-runner/issues/94)                                                                                                                                                        |
-| `CONFIGURED_ACTIONS_RUNNER_FILES_DIR` | Path to use for runner data. It allows avoiding reregistration each the start of the runner. No default value.                                                                                                                                                                                                                                                                    |
-| `EPHEMERAL`                           | Optional flag to configure runner with [`--ephemeral` option](https://docs.github.com/en/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners#using-ephemeral-runners-for-autoscaling). Ephemeral runners are suitable for autoscaling.                                                                                                                          |
-| `DISABLE_AUTO_UPDATE`                 | Optional environment variable to [disable auto updates](https://github.blog/changelog/2022-02-01-github-actions-self-hosted-runners-can-now-disable-automatic-updates/). Auto updates are enabled by default to preserve past behavior. Any value is considered truthy and will disable them.                                                                                     |
+| Environment Variable                    | Description                                                                                                                                                                                                                                                                                                                                                                       |
+|:----------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `RUN_AS_ROOT`                           | Boolean to run as root. If `true`: will run as root. If `True` and the user is overridden it will error. If any other value it will run as the `runner` user and allow an optional override. Default is `true`                                                                                                                                                                    |
+| `RUNNER_NAME`                           | The name of the runner to use. Supersedes (overrides) `RUNNER_NAME_PREFIX`                                                                                                                                                                                                                                                                                                        |
+| `RUNNER_NAME_PREFIX`                    | A prefix for runner name (See `RANDOM_RUNNER_SUFFIX` for how the full name is generated). Note: will be overridden by `RUNNER_NAME` if provided. Defaults to `github-runner`                                                                                                                                                                                                      |
+| `RANDOM_RUNNER_SUFFIX`                  | Boolean to use a randomized runner name suffix (preceded by `RUNNER_NAME_PREFIX`). Will use a 13 character random string by default. If set to a value other than true it will attempt to use the contents of `/etc/hostname` or fall back to a random string if the file does not exist or is empty. Note: will be overridden by `RUNNER_NAME` if provided. Defaults to `true`.  |
+| `ACCESS_TOKEN`                          | A [GitHub PAT](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) to use to generate `RUNNER_TOKEN` dynamically at container start. Not using this requires a valid `RUNNER_TOKEN`                                                                                                                                                      |
+| `APP_ID`                                | The GitHub application ID. Must be paired with `APP_PRIVATE_KEY` and should not be used with `ACCESS_TOKEN` or `RUNNER_TOKEN`                                                                                                                                                                                                                                                     |
+| `APP_PRIVATE_KEY`                       | The GitHub application private key. Must be paired with `APP_ID` and should not be used with `ACCESS_TOKEN` or `RUNNER_TOKEN`                                                                                                                                                                                                                                                     |
+| `APP_LOGIN`                             | The GitHub application login id. Can be paired with `APP_ID` and `APP_PRIVATE_KEY` if default value extracted from `REPO_URL` or `ORG_NAME` is not correct. Note that no default is present when `RUNNER_SCOPE` is 'enterprise'.                                                                                                                                                  |
+| `RUNNER_SCOPE`                          | The scope the runner will be registered on. Valid values are `repo`, `org` and `ent`. For `org` and `enterprise`, `ACCESS_TOKEN` is required and `REPO_URL` is unnecessary. If `org`, requires `ORG_NAME`; if 'enterprise', requires `ENTERPRISE_NAME`. Default is `repo`.                                                                                                        |
+| `ORG_NAME`                              | The organization name for the runner to register under. Requires `RUNNER_SCOPE` to be `org`. No default value.                                                                                                                                                                                                                                                                    |
+| `ENTERPRISE_NAME`                       | The enterprise name for the runner to register under. Requires `RUNNER_SCOPE` to be `enterprise`. No default value.                                                                                                                                                                                                                                                               |
+| `LABELS`                                | A comma separated string to indicate the labels. Default is `default`                                                                                                                                                                                                                                                                                                             |
+| `REPO_URL`                              | If using a non-organization runner this is the full repository url to register under such as `https://github.com/derskythe/repo`                                                                                                                                                                                                                                                  |
+| `RUNNER_TOKEN`                          | If not using a PAT for `ACCESS_TOKEN` this will be the runner token provided by the Add Runner UI (a manual process). Note: This token is short lived and will change frequently. `ACCESS_TOKEN` is likely preferred.                                                                                                                                                             |
+| `RUNNER_WORKDIR`                        | The working directory for the runner. Runners on the same host should not share this directory. Default is `/_work`. This must match the source path for the bind-mounted volume at `RUNNER_WORKDIR`, in order for container actions to access files.                                                                                                                             |
+| `RUNNER_GROUP`                          | Name of the runner group to add this runner to (defaults to the default runner group)                                                                                                                                                                                                                                                                                             |
+| `GITHUB_HOST`                           | Optional URL of the Github Enterprise server e.g `github.mycompany.com`. Defaults to `github.com`.                                                                                                                                                                                                                                                                                |
+| `DISABLE_AUTOMATIC_DEREGISTRATION`      | Optional flag to disable signal catching for deregistration. Default is `false`. Any value other than exactly `false` is considered `true`. See [here](https://github.com/myoung34/docker-github-actions-runner/issues/94)                                                                                                                                                        |
+| `CONFIGURED_ACTIONS_RUNNER_FILES_DIR`   | Path to use for runner data. It allows avoiding reregistration each the start of the runner. No default value.                                                                                                                                                                                                                                                                    |
+| `EPHEMERAL`                             | Optional flag to configure runner with [`--ephemeral` option](https://docs.github.com/en/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners#using-ephemeral-runners-for-autoscaling). Ephemeral runners are suitable for autoscaling.                                                                                                                          |
+| `DISABLE_AUTO_UPDATE`                   | Optional environment variable to [disable auto updates](https://github.blog/changelog/2022-02-01-github-actions-self-hosted-runners-can-now-disable-automatic-updates/). Auto updates are enabled by default to preserve past behavior. Any value is considered truthy and will disable them.                                                                                     |

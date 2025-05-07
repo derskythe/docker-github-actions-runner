@@ -4,7 +4,7 @@ run-name: "Build DEV-BASE ${{ github.ref_name }} by ${{ github.event_name }}"
 on:
   workflow_dispatch:
   push:
-    branches: dev
+    branches: [dev]
     paths:
       - Dockerfile*
       - .github/workflows/build-base-dev.yml
@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-         [ ubuntu-noble, ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-bookworm ]
+         [ ubuntu-noble, ubuntu-jammy, debian-bullseye, debian-bookworm ]
         include:
           - os: ubuntu-noble
             distro: ubuntu
@@ -35,10 +35,6 @@ jobs:
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-          - os: ubuntu-focal
-            distro: ubuntu
-            codename: focal
-            docker-codename: focal
           - os: debian-bullseye
             distro: debian
             codename: bullseye

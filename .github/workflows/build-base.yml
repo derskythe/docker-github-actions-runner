@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-         [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-bookworm ]
+         [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bullseye, debian-bookworm ]
         include:
           - os: ubuntu-noble-dotnet
             distro: ubuntu
@@ -48,10 +48,6 @@ jobs:
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-          - os: ubuntu-focal
-            distro: ubuntu
-            codename: focal
-            docker-codename: focal
           - os: debian-bullseye
             distro: debian
             codename: bullseye
@@ -69,15 +65,25 @@ jobs:
       REVISION: '${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}'
       DOCKERFILE: ''
       PREFIX: ''
+      GIT_AUTHOR: ''
+      TIMESTAMP: ''
     steps:
+      - name: Copy Repo Files
+        uses: actions/checkout@v4
       - name: Set version by default
         shell: pwsh
         run: |
+          $gitCommit = (git rev-parse --short HEAD)
+          $gitAuthor = (git log -1 --pretty=format:'%an (%ae) %cd')
+          $timeStamp = (git log -1 --pretty=%ct)
           Write-Output 'PREFIX=${{ matrix.os }}' >> $env:GITHUB_ENV
           Write-Output 'REVISION=${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $env:GITHUB_ENV
           Write-Output 'FULL_TAG=${{ matrix.os }}-${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $env:GITHUB_ENV
           Write-Output 'BASE_BUILD_IMAGE=${{ matrix.distro }}:${{ matrix.codename }}' >> $env:GITHUB_ENV
-          Write-Output 'RELEASE_IMAGE_NAME=${{ vars.RELEASE_IMAGE_NAME }}-base' >> $env:GITHUB_ENV
+          Write-Output 'RELEASE_IMAGE_NAME=${{ env.RELEASE_IMAGE_NAME }}-base' >> $env:GITHUB_ENV
+          Write-Output "GIT_COMMIT=$gitCommit" >> $env:GITHUB_ENV
+          Write-Output "GIT_AUTHOR=$gitAuthor" >> $env:GITHUB_ENV
+          Write-Output "TIMESTAMP=$timeStamp" >> $env:GITHUB_ENV
           if( [string]::IsNullOrWhitespace('${{ matrix.dockerfile }}') )
           {
             Write-Output 'DOCKERFILE=Dockerfile.base' >> $env:GITHUB_ENV
@@ -86,8 +92,6 @@ jobs:
           {
             Write-Output 'DOCKERFILE=${{ matrix.dockerfile }}' >> $env:GITHUB_ENV
           }
-      - name: Copy Repo Files
-        uses: actions/checkout@v4
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
       - name: Set up Docker Buildx
@@ -106,13 +110,21 @@ jobs:
 
       - name: Docker meta
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           labels: |
             org.opencontainers.image.name=${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}
+            org.opencontainers.image.title=${{ github.event.repository.name }}
             org.opencontainers.image.version=${{ env.FULL_TAG }}
             org.opencontainers.image.base.name=${{ env.BASE_BUILD_IMAGE }}
             org.opencontainers.image.revision=${{ env.REVISION }}
+            org.opencontainers.image.ref.name=${{ github.ref_name }}
+            org.opencontainers.image.authors=${{ env.GIT_AUTHOR }}
+            org.opencontainers.image.created=${{ env.TIMESTAMP }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}.git
+            org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/wiki
+            org.opencontainers.image.vendor=${{ github.repository_owner }}
+            org.opencontainers.image.description=${{ github.event.repository.name }} ${{ env.GIT_AUTHOR }}
             org.opencontainers.image.licenses=MIT
           images: |
             ${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}
@@ -124,6 +136,7 @@ jobs:
           tags: |
             type=raw,value=${{ env.FULL_TAG }},enable=true
             type=raw,value=${{ env.PREFIX }},enable=true
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -135,6 +148,8 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          attests: type=sbom,generator=image
           build-args: |
             BUILD_IMAGE=${{ env.BASE_BUILD_IMAGE }}
             CHOWN_USER=${{ vars.CHOWN_USER }}
