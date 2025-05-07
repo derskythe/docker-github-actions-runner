@@ -43,31 +43,41 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          [ ubuntu-jammy, ubuntu-jammy-dotnet, ubuntu-focal, ubuntu-bionic, debian-bullseye, debian-sid, debian-bullseye-dotnet, ]
+          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bullseye, debian-bookworm, debian-bookworm-dotnet ]
         include:
+          - os: ubuntu-noble-dotnet
+            distro-version: 24.04
+            distro: ubuntu
+            codename: noble
+            docker-codename: noble
+            dockerfile: Dockerfile.dotnet
+          - os: ubuntu-noble
+            distro-version: 24.04
+            distro: ubuntu
+            codename: noble
+            docker-codename: noble
+            has-latest: true
           - os: ubuntu-jammy
-            distro: ubuntu
             distro-version: 22.04
-          - os: ubuntu-jammy-dotnet
             distro: ubuntu
-            distro-version: 22.04
-            dockerfile: Dockerfile.dotnet
-          - os: ubuntu-focal
-            distro: ubuntu
-            distro-version: 20.04
-          - os: ubuntu-bionic
-            distro: ubuntu
-            distro-version: 18.04
+            codename: jammy
+            docker-codename: jammy
           - os: debian-bullseye
-            distro: debian
             distro-version: 11
-          - os: debian-sid
             distro: debian
-            distro-version: 10
-          - os: debian-bullseye-dotnet
-            dockerfile: Dockerfile.dotnet
+            codename: bullseye
+            docker-codename: bullseye
+          - os: debian-bookworm
+            distro-version: 12
             distro: debian
-            distro-version: 11
+            codename: bookworm
+            docker-codename: bookworm
+          - os: debian-bookworm-dotnet
+            distro-version: 12
+            distro: debian
+            codename: bookworm
+            docker-codename: bookworm
+
     steps:
       - name: Set version by default
         shell: pwsh
@@ -87,13 +97,13 @@ jobs:
           }
       - name: Copy Repo Files
         uses: actions/checkout@v4
-      
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
-      
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-        
+
       - name: Login to DockerHub
         uses: docker/login-action@v3
         with:

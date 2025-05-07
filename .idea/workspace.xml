@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AIAssistantCustomInstructionsStorage">
+    <option name="instructions">
+      <map>
+        <entry key="AIAssistant.VCS.GenerateCommitMessage">
+          <value>
+            <AIAssistantStoredInstruction>
+              <option name="actionId" value="AIAssistant.VCS.GenerateCommitMessage" />
+              <option name="content" value="* Avoid overly verbose descriptions or unnecessary details.&#10;* Start with a short sentence in imperative form, no more than 50 characters long.&#10;* Before message add a conventional commit prefix.&#10;* Leave an empty line and continue with a more detailed explanation.&#10;* Write only one sentence for the first part, and two or three sentences at most for the detailed explanation.&#10;* Write each feature or fix description on the next line and begin with an asterisk to appear in markdown mode as a dotted list.&#10;* Focus on code changes, but interpret it like fixes, not just refactor.&#10;* You should not add phrases about improving code readability, etc.&#10;* Avoid overly verbose descriptions or unnecessary details.&#10;* Trim spaces before each line and before symbol new line." />
+            </AIAssistantStoredInstruction>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/dependabot.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/dependabot.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-image.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-image.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/check-update.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/check-update.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/snyk-security.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/snyk-security.yml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GithubProjectSettings">
+    <option name="branchProtectionPatterns">
+      <list>
+        <option value="feat\/.*" />
+        <option value="dev" />
+        <option value="master" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8
+}]]></component>
+  <component name="ProjectId" id="2wkV8Xb4ZwFoBH3fPAVeKZUkCBv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\Skif\\AppData\\Roaming\\JetBrains\\Rider2024.3\\plugins\\Shell Script\\shellcheck.exe",
+    "git-widget-placeholder": "dotnet",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "ml.llm.AIAssistantPromptsLibrary"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="" />
+      <created>1746585403553</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1746585403553</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="fix: Update Dockerfiles for dynamic architecture and Rider configs&#10;&#10;Replaced hardcoded architecture references in Dockerfiles with `${TARGETARCH}` and `${DOCKER_CODENAME}` for improved flexibility. Added Rider-specific configuration files for project settings and version control system integration." />
+    <MESSAGE value="Remove Ubuntu Focal support and refactor Dockerfiles&#10;&#10;Dropped Ubuntu Focal (20.04) from workflows and configurations as it is no longer supported. Enhanced readability and maintainability of Dockerfiles by restructuring commands and improving formatting. Added missing dependencies and optimized installation steps for consistency across images." />
+    <MESSAGE value="chore: update workflows and Dockerfiles configurations&#10;&#10;* Removed support for Ubuntu Focal across workflows and Dockerfiles.&#10;* Adjusted branch specification in `build-base-dev.yml` to array format.&#10;* Refactored Dockerfile dependencies; removed `DUMB_INIT_VERSION` and added `sudo` package.&#10;* Applied consistent formatting and improved command execution structure." />
+    <MESSAGE value="chore(ubuntu-focal): remove support for Ubuntu Focal (20.04)&#10;&#10;* Updated workflows to exclude Ubuntu Focal (20.04) from job matrices.  &#10;* Adjusted README to remove Ubuntu Focal from the list of supported OS versions.  &#10;* Removed unused `DUMB_INIT_VERSION` ARG from Dockerfiles and updated dependencies formatting.  &#10;```  " />
+    <MESSAGE value="ci: remove ubuntu-focal support, enhance metadata handling&#10;&#10;* Removed ubuntu-focal from build matrices across all workflows.&#10;* Updated Docker metadata Action versions and added enhanced metadata fields (authors, timestamp, ref.name, and more).&#10;* Added new GIT_AUTHOR and TIMESTAMP environment variables for improved tracing.&#10;* Adjusted Dockerfiles to update package installations and formatting.&#10;* Fixed node version in `Docker.slim` entrypoint cleanup." />
+    <option name="LAST_COMMIT_MESSAGE" value="ci: remove ubuntu-focal support, enhance metadata handling&#10;&#10;* Removed ubuntu-focal from build matrices across all workflows.&#10;* Updated Docker metadata Action versions and added enhanced metadata fields (authors, timestamp, ref.name, and more).&#10;* Added new GIT_AUTHOR and TIMESTAMP environment variables for improved tracing.&#10;* Adjusted Dockerfiles to update package installations and formatting.&#10;* Fixed node version in `Docker.slim` entrypoint cleanup." />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

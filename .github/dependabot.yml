@@ -11,7 +11,7 @@ updates:
       - "derskythe"
 
   - package-ecosystem: "docker"
-    directory: "/" # Location of package manifests
+    directory: "/"
     schedule:
       interval: "weekly"
     reviewers:

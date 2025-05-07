@@ -87,6 +87,7 @@ jobs:
             ${{ env.REPOSITORY_OWNER }}/${{ env.RELEASE_IMAGE_NAME }}
             ghcr.io/${{ env.REPOSITORY_OWNER }}/${{ env.RELEASE_IMAGE_NAME }}
 
+          base_build_name: ''
   update-dockerhub-info:
     runs-on: ubuntu-latest
     needs: base-make
