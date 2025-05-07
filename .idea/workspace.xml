@@ -19,8 +19,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-image.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-image.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile.base" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.base" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,7 +136,8 @@
     <MESSAGE value="fix(docker): clean up unused configurations and streamline builds&#10;&#10;* Removed unused caching directives and redundant variable definitions.&#10;* Updated Dockerfile variables for consistent dependency management. &#10;* Added xz-utils where missing and adjusted entrypoint setups in Dockerfiles." />
     <MESSAGE value="fix(ci): update workflows and Dockerfiles for consistency&#10;&#10;* Updated workflow tags to use matrix-based distro and codename.  &#10;* Changed `Dockerfile.slim` base image to a specific Debian version.  &#10;* Modified workspace.xml to reflect changes in Dockerfile configurations.  " />
     <MESSAGE value="fix(ci): update workflows and Dockerfiles with new base image&#10;&#10;* Updated base image reference in Dockerfiles to `ubuntu-noble`.  &#10;* Adjusted workflows to dynamically set tags using distro and codename.  &#10;* Cleaned up `workspace.xml` to reflect changes in configuration." />
-    <option name="LAST_COMMIT_MESSAGE" value="fix(ci): update workflows and Dockerfiles with new base image&#10;&#10;* Updated base image reference in Dockerfiles to `ubuntu-noble`.  &#10;* Adjusted workflows to dynamically set tags using distro and codename.  &#10;* Cleaned up `workspace.xml` to reflect changes in configuration." />
+    <MESSAGE value="fix(docker): remove unused dependencies and update configs&#10;&#10;* Removed redundant installations of `podman`, `buildah`, and `skopeo`.&#10;* Updated `.idea/workspace.xml` to reflect changes in Dockerfile.base.&#10;* Added a new Git setting for previewing protected pushes." />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(docker): remove unused dependencies and update configs&#10;&#10;* Removed redundant installations of `podman`, `buildah`, and `skopeo`.&#10;* Updated `.idea/workspace.xml` to reflect changes in Dockerfile.base.&#10;* Added a new Git setting for previewing protected pushes." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
