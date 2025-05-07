@@ -8,20 +8,23 @@ ARG RUNNER_DIR="/actions-runner"
 ARG CACHE_HOSTED_TOOLS_DIRECTORY="${RUNNER_DIR}/hostedtoolcache"
 ARG CHOWN_USER="runner"
 ARG TARGETARCH
+ARG DISTRO
+ARG DISTRO_VERSION
+
+ENV RUNNER_DIR=${RUNNER_DIR} \
+    CACHE_HOSTED_TOOLS_DIRECTORY=${CACHE_HOSTED_TOOLS_DIRECTORY}
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ENV RUNNER_DIR=${RUNNER_DIR} \
-    NUGET_PACKAGES=${CACHE_HOSTED_TOOLS_DIRECTORY}/nuget-packages \
-    CACHE_HOSTED_TOOLS_DIRECTORY=${CACHE_HOSTED_TOOLS_DIRECTORY}
-
 WORKDIR ${RUNNER_DIR}
-COPY *.sh .
-RUN mkdir -p ${NUGET_PACKAGES} /_work \
-    && TARGET_ARCH=$(echo ${TARGETARCH} | sed 's/amd/x/') \
-    && chmod +x entrypoint.sh \
+
+COPY --chown=${CHOWN_USER} *.sh .
+
+RUN chmod +x entrypoint.sh \
+    && TARGET_ARCH=$(echo "${TARGETARCH}" | sed 's/amd/x/') \
     && wget -qO- "https://github.com/actions/runner/releases/download/v${GH_RUNNER_VERSION}/actions-runner-linux-$TARGET_ARCH-${GH_RUNNER_VERSION}.tar.gz" | tar xz \
     && ./bin/installdependencies.sh \
+    && chown ${CHOWN_USER} . \
     && rm -Rf install_actions.sh ./externals/node20_alpine ./externals/node20 /var/lib/apt/lists/* /tmp/*
 
 ENTRYPOINT ["./entrypoint.sh"]

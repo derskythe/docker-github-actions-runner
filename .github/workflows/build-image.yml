@@ -78,6 +78,7 @@ jobs:
     steps:
       - name: Copy Repo Files
         uses: actions/checkout@v4
+
       - name: Set version by default
         shell: pwsh
         run: |
@@ -175,5 +176,3 @@ jobs:
             VERSION=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}
             REVISION=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=gha
-          cache-to: type=gha,mode=max

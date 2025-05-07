@@ -28,9 +28,9 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
     tar \
     unzip \
     zip \
+    xz-utils \
     apt-transport-https \
     ca-certificates \
-    sudo \
     gpg-agent \
     software-properties-common \
     build-essential \

@@ -19,9 +19,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-image.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-image.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dockerfile.base" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.base" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dockerfile.base-dotnet" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.base-dotnet" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dockerfile.base-slim" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.base-slim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile.dotnet" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.dotnet" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile.slim" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.slim" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,7 +66,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "ml.llm.AIAssistantPromptsLibrary",
-    "two.files.diff.last.used.file": "D:/_repos/docker-github-actions-runner/Dockerfile.base"
+    "two.files.diff.last.used.file": "D:/_repos/docker-github-actions-runner/Dockerfile.dotnet"
   }
 }]]></component>
   <component name="RunManager" selected="Docker.Dockerfile.base">
@@ -119,7 +125,8 @@
     <MESSAGE value="chore: fix formatting issues in workflow and README  &#10;&#10;* Corrected misplaced line break in build-image.yml to fix command alignment.  &#10;* Updated wording in README for consistent phrasing." />
     <MESSAGE value="feat(docker): add Docker GPG key and repository setup&#10;&#10;* Added steps to configure Docker's GPG key and repository in Dockerfiles.  &#10;* Ensured compatibility with ${DISTRO} and ${DOCKER_CODENAME} for dynamic setups.  &#10;* Updated Docker commands for improved package management support." />
     <MESSAGE value="feat(ci): update workflows and Dockerfiles for dynamic distro support&#10;&#10;* Updated workflows to dynamically use distro and codename in metadata and base image configurations.  &#10;* Replaced static Ubuntu and Debian versions with generic placeholders (e.g., `ubuntu:noble`).  &#10;* Adjusted Dockerfiles to streamline package installations and remove unnecessary dependencies." />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(ci): update workflows and Dockerfiles for dynamic distro support&#10;&#10;* Updated workflows to dynamically use distro and codename in metadata and base image configurations.  &#10;* Replaced static Ubuntu and Debian versions with generic placeholders (e.g., `ubuntu:noble`).  &#10;* Adjusted Dockerfiles to streamline package installations and remove unnecessary dependencies." />
+    <MESSAGE value="fix(docker): remove unused dependencies and redundant installs&#10;&#10;* Removed AWS CLI installation from Dockerfiles since it is unused.  &#10;* Eliminated redundant installations of `podman`, `buildah`, and `skopeo`.  &#10;* Updated workspace XML to clean up obsolete change records." />
+    <option name="LAST_COMMIT_MESSAGE" value="" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
