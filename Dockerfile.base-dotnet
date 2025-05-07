@@ -60,9 +60,6 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
   && ( [[ $(apt-cache search -n liblttng-ust1 | \
         awk '{print $1}') == "liblttng-ust1" ]] && \
         apt-get install -q -y --no-install-recommends liblttng-ust1 || : ) \
-  && ( ( curl -sS "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" -o "awscliv2.zip" && \
-        unzip -qq awscliv2.zip -d /tmp/ && /tmp/aws/install && rm awscliv2.zip) || \
-        pip3 install --no-cache-dir awscli ) \
   && ( curl -sS "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/git-lfs-linux-${TARGETARCH}-v${GIT_LFS_VERSION}.tar.gz" -L -o /tmp/lfs.tar.gz && \
         tar -xzf /tmp/lfs.tar.gz -C /tmp && \
         /tmp/git-lfs-${GIT_LFS_VERSION}/install.sh ) \
@@ -77,7 +74,6 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
         docker-ce-cli  \
         docker-buildx-plugin  \
         containerd.io \
-  && apt-get install -y --no-install-recommends podman buildah skopeo \
   && GH_CLI_VERSION=$(curl -sSL -H "Accept: application/vnd.github+json" https://api.github.com/repos/cli/cli/releases/latest | \
         jq -r '.tag_name' | sed 's/^v//g') \
   && GH_CLI_DOWNLOAD_URL=$(curl -sSL -H "Accept: application/vnd.github+json" https://api.github.com/repos/cli/cli/releases/latest | \
