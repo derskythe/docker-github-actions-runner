@@ -67,6 +67,11 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
   && ( curl -sS "https://github.com/git-lfs/git-lfs/releases/download/v${GIT_LFS_VERSION}/git-lfs-linux-${TARGETARCH}-v${GIT_LFS_VERSION}.tar.gz" -L -o /tmp/lfs.tar.gz && \
         tar -xzf /tmp/lfs.tar.gz -C /tmp && \
         /tmp/git-lfs-${GIT_LFS_VERSION}/install.sh ) \
+  && (install -m 0755 -d /etc/apt/keyrings && \
+        curl -fsSL "https://download.docker.com/linux/${DISTRO}/gpg" -o /etc/apt/keyrings/docker.asc && \
+        chmod a+r /etc/apt/keyrings/docker.asc && \
+        echo "deb [arch=${TARGETARCH} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/${DISTRO} ${DOCKER_CODENAME} stable" | \
+        tee /etc/apt/sources.list.d/docker.list > /dev/null ) \
   && apt-get update -qq \
   && apt-get install -y --no-install-recommends  \
         docker-ce  \

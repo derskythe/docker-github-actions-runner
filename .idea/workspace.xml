@@ -19,11 +19,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.github/dependabot.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/dependabot.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.github/workflows/build-image.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-image.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/check-update.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/check-update.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/snyk-security.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/snyk-security.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +79,8 @@
     <MESSAGE value="chore: update workflows and Dockerfiles configurations&#10;&#10;* Removed support for Ubuntu Focal across workflows and Dockerfiles.&#10;* Adjusted branch specification in `build-base-dev.yml` to array format.&#10;* Refactored Dockerfile dependencies; removed `DUMB_INIT_VERSION` and added `sudo` package.&#10;* Applied consistent formatting and improved command execution structure." />
     <MESSAGE value="chore(ubuntu-focal): remove support for Ubuntu Focal (20.04)&#10;&#10;* Updated workflows to exclude Ubuntu Focal (20.04) from job matrices.  &#10;* Adjusted README to remove Ubuntu Focal from the list of supported OS versions.  &#10;* Removed unused `DUMB_INIT_VERSION` ARG from Dockerfiles and updated dependencies formatting.  &#10;```  " />
     <MESSAGE value="ci: remove ubuntu-focal support, enhance metadata handling&#10;&#10;* Removed ubuntu-focal from build matrices across all workflows.&#10;* Updated Docker metadata Action versions and added enhanced metadata fields (authors, timestamp, ref.name, and more).&#10;* Added new GIT_AUTHOR and TIMESTAMP environment variables for improved tracing.&#10;* Adjusted Dockerfiles to update package installations and formatting.&#10;* Fixed node version in `Docker.slim` entrypoint cleanup." />
-    <option name="LAST_COMMIT_MESSAGE" value="ci: remove ubuntu-focal support, enhance metadata handling&#10;&#10;* Removed ubuntu-focal from build matrices across all workflows.&#10;* Updated Docker metadata Action versions and added enhanced metadata fields (authors, timestamp, ref.name, and more).&#10;* Added new GIT_AUTHOR and TIMESTAMP environment variables for improved tracing.&#10;* Adjusted Dockerfiles to update package installations and formatting.&#10;* Fixed node version in `Docker.slim` entrypoint cleanup." />
+    <MESSAGE value="chore(ci): update workflows and dependencies for stability&#10;&#10;* Downgraded `docker/metadata-action` from v6 to v5 in multiple workflows.&#10;* Added `base_build_name` placeholder in `build-base-dev.yml`.&#10;* Updated OS and distro versions in `snyk-security.yml` matrix to include Ubuntu Noble and Debian Bookworm.&#10;* Removed redundant strategy from `check-update.yml`.&#10;* Fixed indentation in multiple workflows and dependabot configuration." />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(ci): update workflows and dependencies for stability&#10;&#10;* Downgraded `docker/metadata-action` from v6 to v5 in multiple workflows.&#10;* Added `base_build_name` placeholder in `build-base-dev.yml`.&#10;* Updated OS and distro versions in `snyk-security.yml` matrix to include Ubuntu Noble and Debian Bookworm.&#10;* Removed redundant strategy from `check-update.yml`.&#10;* Fixed indentation in multiple workflows and dependabot configuration." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
