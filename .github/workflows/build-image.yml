@@ -83,7 +83,8 @@ jobs:
         run: |
           $gitCommit = (git rev-parse --short HEAD)
           $gitAuthor = (git log -1 --pretty=format:'%an (%ae) %cd')
-          $timeStamp = (git log -1 --pretty=%ct)          Write-Output 'PREFIX=${{ matrix.os }}' >> $env:GITHUB_ENV
+          $timeStamp = (git log -1 --pretty=%ct)
+          Write-Output 'PREFIX=${{ matrix.os }}' >> $env:GITHUB_ENV
           Write-Output 'FULL_TAG=${{ matrix.os }}-${{ env.RELEASE_VERSION }}-${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $env:GITHUB_ENV
           Write-Output 'BASE_BUILD_IMAGE=${{ env.RELEASE_IMAGE_NAME }}-base:${{ matrix.os }}' >> $env:GITHUB_ENV
           Write-Output "GIT_COMMIT=$gitCommit" >> $env:GITHUB_ENV

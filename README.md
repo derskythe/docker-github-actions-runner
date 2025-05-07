@@ -19,7 +19,7 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 **Also, I provide a security report.**
 **You can [see here](https://hub.docker.com/r/derskythe/github-runner-base/tags) the security report for the base image, additionally installed components may have vulnerabilities due to certain reasons.**
 
-**I'm working on optimal installation of new versions of packages without dramatically increasing the size of the image.**
+**Work is in progress on optimal installation of new versions of packages without dramatically increasing the size of the image.**
 
 ---
 
