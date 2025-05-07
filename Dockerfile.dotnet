@@ -3,7 +3,7 @@ ARG BASE_IMAGE="derskythe/runner-base-slim:latest"
 FROM ${BASE_IMAGE} AS base
 # hadolint ignore=DL3007
 
-ARG GH_RUNNER_VERSION='2.320.0'
+ARG GH_RUNNER_VERSION='2.323.0'
 ARG RUNNER_DIR="/actions-runner"
 ARG CACHE_HOSTED_TOOLS_DIRECTORY="${RUNNER_DIR}/hostedtoolcache"
 ARG CHOWN_USER="runner"
@@ -13,8 +13,8 @@ ARG DISTRO_VERSION
 
 ENV CACHE_HOSTED_TOOLS_DIRECTORY=${CACHE_HOSTED_TOOLS_DIRECTORY} \
     RUNNER_DIR=${RUNNER_DIR} \
-    DOTNET_VERSION='8.0' \
-    PWSH_VERSION='7.4.6' \
+    DOTNET_VERSION='9.0' \
+    PWSH_VERSION='7.5.1' \
     NUGET_PACKAGES=${CACHE_HOSTED_TOOLS_DIRECTORY}/nuget-packages \
     DOTNET_GENERATE_ASPNET_CERTIFICATE=false \
     DOTNET_NOLOGO=true \
@@ -36,7 +36,7 @@ RUN unset ASPNETCORE_URLS  \
     && ln -s /usr/share/pwsh/pwsh /usr/bin/pwsh  \
     && wget -qO- "https://github.com/actions/runner/releases/download/v${GH_RUNNER_VERSION}/actions-runner-linux-$TARGET_ARCH-${GH_RUNNER_VERSION}.tar.gz" | tar xz \
     && ./bin/installdependencies.sh \
-    && rm -Rf install_actions.sh ./externals/node12_alpine ./externals/node12 /var/lib/apt/lists/* /tmp/*
+    && rm -Rf install_actions.sh ./externals/node20_alpine ./externals/node20 /var/lib/apt/lists/* /tmp/*
 
 ENTRYPOINT ["./entrypoint.sh"]
 CMD ["./bin/Runner.Listener", "run", "--startuptype", "service"]

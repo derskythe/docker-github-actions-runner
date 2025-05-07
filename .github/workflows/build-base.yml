@@ -4,7 +4,9 @@ run-name: "Build BASE ${{ github.ref_name }} by ${{ github.event_name }}"
 on:
   workflow_dispatch:
   push:
-    branches: dotnet
+    branches:
+      - dotnet
+      - feat/remove-old-linux
     paths:
       - Dockerfile.base
       - Dockerfile.base-slim
@@ -30,39 +32,34 @@ jobs:
       fail-fast: false
       matrix:
         os:
-         [ ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-sid ]
+         [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-bookworm ]
         include:
+          - os: ubuntu-noble-dotnet
+            distro: ubuntu
+            codename: noble
+            docker-codename: noble
+            dockerfile: Dockerfile.base-slim
+          - os: ubuntu-noble
+            distro: ubuntu
+            codename: noble
+            docker-codename: noble
+            has-latest: true
           - os: ubuntu-jammy
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-            has-latest: true
-          - os: ubuntu-jammy-dotnet
-            distro: ubuntu
-            codename: jammy
-            docker-codename: jammy
-            dockerfile: Dockerfile.base-slim
           - os: ubuntu-focal
             distro: ubuntu
             codename: focal
             docker-codename: focal
-          #- os: ubuntu-bionic
-          #  distro: ubuntu
-          #  codename: bionic
-          #  docker-codename: bionic
           - os: debian-bullseye
             distro: debian
             codename: bullseye
             docker-codename: bullseye
-          - os: debian-sid
+          - os: debian-bookworm
             distro: debian
-            codename: sid
-            docker-codename: bullseye
-          # - os: debian-bullseye-dotnet
-          #   distro: debian
-          #   codename: bullseye
-          #   docker-codename: bullseye
-          #   dockerfile: Dockerfile.base-slim
+            codename: bookworm
+            docker-codename: bookworm
     env:
       RELEASE_IMAGE_NAME: ${{ vars.RELEASE_IMAGE_NAME }}
       FULL_TAG: ''

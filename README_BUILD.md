@@ -28,11 +28,11 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 
 | Distro / Version                | Latest build status                                                                                                                                                        |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Ubuntu           Jammy (22.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-build/dev-ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen)    |
-| Ubuntu           Focal (20.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-build/dev-ubuntu-focal?logoColor=white&logo=ubuntu&color=darkgreen)    |
-| Ubuntu           Bionic (18.04) | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-build/dev-ubuntu-bionic?logoColor=white&logo=ubuntu&color=darkgreen)   |
-| Debian           Bullseye (11)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-build/dev-debian-bullseye?logoColor=white&logo=debian&color=darkgreen) |
-| Debian           Sid (10)       | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-build/dev-debian-sid?logoColor=white&logo=debian&color=darkgreen)      |
+| Ubuntu           Noble (24.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-noble?logoColor=white&logo=ubuntu&color=darkgreen)    |
+| Ubuntu           Jammy (22.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen)    |
+| Ubuntu           Focal (20.04)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-focal?logoColor=white&logo=ubuntu&color=darkgreen)    |
+| Debian           Bookworm (12)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bookworm?logoColor=white&logo=debian&color=darkgreen) |
+| Debian           Bullseye (11)  | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bullseye?logoColor=white&logo=debian&color=darkgreen) |
 
 ### Supported architectures
 

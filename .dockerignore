@@ -1,0 +1,9 @@
+.git/
+.github/
+.idea/
+.vscode/
+Dockerfiles/
+variables/
+*.md
+.pre-commit-config.yaml
+.directory

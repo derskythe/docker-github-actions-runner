@@ -3,7 +3,9 @@ run-name: "Action Runner Image build ${{ github.ref_name }} by ${{ github.event_
 on:
   workflow_dispatch:
   push:
-    branches: dotnet
+    branches:
+      - dotnet
+      - feat/remove-old-linux
     paths:
       - "build-image.yml"
       - "Dockerfile"
@@ -28,32 +30,45 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          [ ubuntu-jammy, ubuntu-jammy-dotnet, ubuntu-focal, ubuntu-bionic, debian-bullseye, debian-sid, debian-bullseye-dotnet, ]
-        include:
-          - os: ubuntu-jammy
-            distro: ubuntu
-            distro-version: 22.04
-            has-latest: true
-          - os: ubuntu-jammy-dotnet
-            distro: ubuntu
-            distro-version: 22.04
-            dockerfile: Dockerfile.dotnet
-          - os: ubuntu-focal
-            distro: ubuntu
-            distro-version: 20.04
-          - os: ubuntu-bionic
-            distro: ubuntu
-            distro-version: 18.04
-          - os: debian-bullseye
-            distro: debian
-            distro-version: 11
-          - os: debian-sid
-            distro: debian
-            distro-version: 10
-          - os: debian-bullseye-dotnet
-            dockerfile: Dockerfile.dotnet
-            distro: debian
-            distro-version: 11
+          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, ubuntu-focal, debian-bullseye, debian-bookworm, debian-bookworm-dotnet ]
+          include:
+            - os: ubuntu-noble-dotnet
+              distro-version: 24.04
+              distro: ubuntu
+              codename: noble
+              docker-codename: noble
+              dockerfile: Dockerfile.dotnet
+            - os: ubuntu-noble
+              distro-version: 24.04
+              distro: ubuntu
+              codename: noble
+              docker-codename: noble
+              has-latest: true
+            - os: ubuntu-jammy
+              distro-version: 22.04
+              distro: ubuntu
+              codename: jammy
+              docker-codename: jammy
+            - os: ubuntu-focal
+              distro-version: 20.04
+              distro: ubuntu
+              codename: focal
+              docker-codename: focal
+            - os: debian-bullseye
+              distro-version: 11
+              distro: debian
+              codename: bullseye
+              docker-codename: bullseye
+            - os: debian-bookworm
+              distro-version: 12
+              distro: debian
+              codename: bookworm
+              docker-codename: bookworm
+            - os: debian-bookworm-dotnet
+              distro-version: 12
+              distro: debian
+              codename: bookworm
+              docker-codename: bookworm
     env:
       RELEASE_IMAGE_NAME: ${{ vars.RELEASE_IMAGE_NAME }}
       FULL_TAG: ''
