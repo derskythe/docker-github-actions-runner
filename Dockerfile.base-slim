@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_IMAGE=debian:bookworm-slim
+ARG BUILD_IMAGE=ubuntu:noble
 FROM ${BUILD_IMAGE}
 
-ARG GIT_LFS_VERSION=3.6.1
-ARG LSB_RELEASE_CODENAME=bookworm
-ARG DOCKER_CODENAME=bookworm
-ARG DISTRO=debian
+ARG CHOWN_USER=runner
+ARG LSB_RELEASE_CODENAME=noble
+ARG DOCKER_CODENAME=noble
+ARG DISTRO=ubuntu
 ARG TARGETARCH
 
 ENV LANG=en_US.UTF-8 \
@@ -19,7 +19,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
   && apt-get update -qq \
   && apt-get upgrade -qq -y \
-  && apt-get install -y --no-install-recommends -qq \
+  && apt-get install -qq -y --no-install-recommends \
     gnupg \
     lsb-release \
     curl \
@@ -69,9 +69,9 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
         docker-buildx-plugin  \
         containerd.io \
   && apt-get install -y --no-install-recommends podman buildah skopeo \
-  && GH_CLI_VERSION=$(curl -sSL -H "Accept: application/vnd.github+json" https://api.github.com/repos/cli/cli/releases/latest | \
+  && GH_CLI_VERSION=$(curl -sSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cli/cli/releases/latest" | \
         jq -r '.tag_name' | sed 's/^v//g') \
-  && GH_CLI_DOWNLOAD_URL=$(curl -sSL -H "Accept: application/vnd.github+json" https://api.github.com/repos/cli/cli/releases/latest | \
+  && GH_CLI_DOWNLOAD_URL=$(curl -sSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cli/cli/releases/latest" | \
         jq ".assets[] | select(.name == \"gh_${GH_CLI_VERSION}_linux_${TARGETARCH}.deb\")" | \
         jq -r '.browser_download_url') \
   && curl -sSLo /tmp/ghcli.deb ${GH_CLI_DOWNLOAD_URL} && \

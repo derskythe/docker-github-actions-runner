@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BUILD_IMAGE=ubuntu:24.04
+ARG BUILD_IMAGE=ubuntu:noble
 FROM ${BUILD_IMAGE}
 
 ARG CHOWN_USER=runner

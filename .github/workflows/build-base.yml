@@ -75,7 +75,7 @@ jobs:
         shell: pwsh
         run: |
           $gitCommit = (git rev-parse --short HEAD)
-          $gitAuthor = (git log -1 --pretty=format:'%an (%ae) %cd')
+          $gitAuthor = (git log -1 --pretty=format:'%an %cd')
           $timeStamp = (git log -1 --pretty=%ct)
           Write-Output 'PREFIX=${{ matrix.os }}' >> $env:GITHUB_ENV
           Write-Output 'REVISION=${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $env:GITHUB_ENV
@@ -119,7 +119,7 @@ jobs:
             org.opencontainers.image.name=${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}
             org.opencontainers.image.title=${{ github.event.repository.name }}
             org.opencontainers.image.version=${{ env.FULL_TAG }}
-            org.opencontainers.image.base.name=${{ env.BASE_BUILD_IMAGE }}
+            org.opencontainers.image.base.name=${{ matrix.distro }}:${{ matrix.codename }}
             org.opencontainers.image.revision=${{ env.REVISION }}
             org.opencontainers.image.ref.name=${{ github.ref_name }}
             org.opencontainers.image.authors=${{ env.GIT_AUTHOR }}
@@ -127,7 +127,7 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}.git
             org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/wiki
             org.opencontainers.image.vendor=${{ github.repository_owner }}
-            org.opencontainers.image.description=${{ github.event.repository.name }} ${{ env.GIT_AUTHOR }}
+            org.opencontainers.image.description=${{ github.event.repository.name }} ${{ matrix.distro }}:${{ matrix.codename }} ${{ env.GIT_AUTHOR }}
             org.opencontainers.image.licenses=MIT
           images: |
             ${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}

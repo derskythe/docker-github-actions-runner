@@ -82,11 +82,11 @@ jobs:
         shell: pwsh
         run: |
           $gitCommit = (git rev-parse --short HEAD)
-          $gitAuthor = (git log -1 --pretty=format:'%an (%ae) %cd')
+          $gitAuthor = (git log -1 --pretty=format:'%an %cd')
           $timeStamp = (git log -1 --pretty=%ct)
           Write-Output 'PREFIX=${{ matrix.os }}' >> $env:GITHUB_ENV
           Write-Output 'FULL_TAG=${{ matrix.os }}-${{ env.RELEASE_VERSION }}-${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $env:GITHUB_ENV
-          Write-Output 'BASE_BUILD_IMAGE=${{ env.RELEASE_IMAGE_NAME }}-base:${{ matrix.os }}' >> $env:GITHUB_ENV
+          Write-Output 'BASE_BUILD_IMAGE=${{ env.RELEASE_IMAGE_NAME }}-base:${{ matrix.distro }}-${{ matrix.codename }}' >> $env:GITHUB_ENV
           Write-Output "GIT_COMMIT=$gitCommit" >> $env:GITHUB_ENV
           Write-Output "GIT_AUTHOR=$gitAuthor" >> $env:GITHUB_ENV
           Write-Output "TIMESTAMP=$timeStamp" >> $env:GITHUB_ENV
@@ -126,6 +126,7 @@ jobs:
         with:
           labels: |
             org.opencontainers.image.name=${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}
+            org.opencontainers.image.title=${{ github.event.repository.name }}
             org.opencontainers.image.version=${{ env.FULL_TAG }}
             org.opencontainers.image.base.name=${{ github.ACTOR }}/${{ env.BASE_BUILD_IMAGE }}
             org.opencontainers.image.revision=${{ env.REVISION }}
@@ -135,7 +136,7 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}.git
             org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/wiki
             org.opencontainers.image.vendor=${{ github.repository_owner }}
-            org.opencontainers.image.description=${{ github.event.repository.name }} ${{ env.GIT_AUTHOR }}
+            org.opencontainers.image.description=${{ github.event.repository.name }} ${{ matrix.distro }}-${{ matrix.codename }} ${{ env.GIT_AUTHOR }}
             org.opencontainers.image.licenses=MIT
           images: |
             ${{ github.ACTOR }}/${{ env.RELEASE_IMAGE_NAME }}
