@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BASE_IMAGE="derskythe/github-runner-base:latest"
+ARG BASE_IMAGE="derskythe/github-runner-base:ubuntu-noble"
 FROM ${BASE_IMAGE} AS base
 # hadolint ignore=DL3007
 

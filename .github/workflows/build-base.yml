@@ -137,8 +137,7 @@ jobs:
             prefix=
             suffix=
           tags: |
-            type=raw,value=${{ env.FULL_TAG }},enable=true
-            type=raw,value=${{ env.PREFIX }},enable=true
+            type=raw,value=${{ matrix.distro }}:${{ matrix.codename }},enable=true
 
       - name: Build and push
         uses: docker/build-push-action@v6
