@@ -74,7 +74,6 @@ RUN echo en_US.UTF-8 UTF-8 >> /etc/locale.gen \
         docker-ce-cli  \
         docker-buildx-plugin  \
         containerd.io \
-  && apt-get install -y --no-install-recommends podman buildah skopeo \
   && GH_CLI_VERSION=$(curl -sSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cli/cli/releases/latest" | \
         jq -r '.tag_name' | sed 's/^v//g') \
   && GH_CLI_DOWNLOAD_URL=$(curl -sSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cli/cli/releases/latest" | \

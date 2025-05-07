@@ -19,11 +19,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile.dotnet" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.dotnet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile.slim" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.slim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile.base" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile.base" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +28,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
+    <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GithubProjectSettings">
@@ -135,7 +133,9 @@
     <MESSAGE value="fix(docker): remove unused dependencies and redundant installs&#10;&#10;* Removed AWS CLI installation from Dockerfiles since it is unused.  &#10;* Eliminated redundant installations of `podman`, `buildah`, and `skopeo`.  &#10;* Updated workspace XML to clean up obsolete change records." />
     <MESSAGE value="fix(docker): add xz-utils and remove unused dependencies&#10;&#10;* Added xz-utils to all Dockerfiles for compressed file handling.  &#10;* Removed sudo from Dockerfile.base-dotnet to eliminate redundancy.  &#10;* Updated workspace.xml to include reference to recent Dockerfile changes.  " />
     <MESSAGE value="fix(docker): clean up unused configurations and streamline builds&#10;&#10;* Removed unused caching directives and redundant variable definitions.&#10;* Updated Dockerfile variables for consistent dependency management. &#10;* Added xz-utils where missing and adjusted entrypoint setups in Dockerfiles." />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="fix(ci): update workflows and Dockerfiles for consistency&#10;&#10;* Updated workflow tags to use matrix-based distro and codename.  &#10;* Changed `Dockerfile.slim` base image to a specific Debian version.  &#10;* Modified workspace.xml to reflect changes in Dockerfile configurations.  " />
+    <MESSAGE value="fix(ci): update workflows and Dockerfiles with new base image&#10;&#10;* Updated base image reference in Dockerfiles to `ubuntu-noble`.  &#10;* Adjusted workflows to dynamically set tags using distro and codename.  &#10;* Cleaned up `workspace.xml` to reflect changes in configuration." />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(ci): update workflows and Dockerfiles with new base image&#10;&#10;* Updated base image reference in Dockerfiles to `ubuntu-noble`.  &#10;* Adjusted workflows to dynamically set tags using distro and codename.  &#10;* Cleaned up `workspace.xml` to reflect changes in configuration." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
