@@ -19,8 +19,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="426e97f9-33bc-4c22-8bd6-1200e13e4ec7" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.github/helpers/process-urls.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/.github/helpers/process-urls.ps1" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/url-list.json" beforeDir="false" afterPath="$PROJECT_DIR$/.github/url-list.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-base.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-base.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/build-image.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/build-image.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -139,7 +139,8 @@
     <MESSAGE value="fix(docker): remove unused dependencies and update configs&#10;&#10;* Removed redundant installations of `podman`, `buildah`, and `skopeo`.&#10;* Updated `.idea/workspace.xml` to reflect changes in Dockerfile.base.&#10;* Added a new Git setting for previewing protected pushes." />
     <MESSAGE value="fix(ci): enable workflow concurrency and adjust settings&#10;&#10;* Enabled concurrency in build workflows with updated group logic.  &#10;* Set `cancel-in-progress` to `false` for active workflows.  &#10;* Corrected indentation in the matrix definition for consistency.  " />
     <MESSAGE value="fix(ci): enable concurrency and update workflow configurations&#10;&#10;* Activated concurrency in build-base and build-image workflows.  &#10;* Updated cancellation behavior for in-progress jobs to false.  &#10;* Corrected matrix configuration indentation in build-base workflow." />
-    <option name="LAST_COMMIT_MESSAGE" value="fix(ci): enable concurrency and update workflow configurations&#10;&#10;* Activated concurrency in build-base and build-image workflows.  &#10;* Updated cancellation behavior for in-progress jobs to false.  &#10;* Corrected matrix configuration indentation in build-base workflow." />
+    <MESSAGE value="fix(helpers): update version processing and formats&#10;&#10;* Fixed strict string formatting in the process-urls.ps1 script.  &#10;* Updated logic for version extraction and API request handling.  &#10;* Incremented versions in url-list.json for several dependencies." />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(helpers): update version processing and formats&#10;&#10;* Fixed strict string formatting in the process-urls.ps1 script.  &#10;* Updated logic for version extraction and API request handling.  &#10;* Incremented versions in url-list.json for several dependencies." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

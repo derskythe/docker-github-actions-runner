@@ -6,16 +6,13 @@ on:
   push:
     branches:
       - dotnet
-      - feat/remove-old-linux
     paths:
       - Dockerfile.base
       - Dockerfile.base-slim
       - .github/workflows/build-base.yml
   schedule:
-    - cron: "0 0 * * *"
-#    branches:
-#      - master
-#      - develop
+    - cron: "0 * * * *"
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name }}
   cancel-in-progress: false
