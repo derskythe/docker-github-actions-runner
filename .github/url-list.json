@@ -8,7 +8,7 @@
     "amd64": "x86_64",
     "url": "https://github.com/aws/aws-cli/",
     "url-src": "https://awscli.amazonaws.com/awscli-exe-linux-{REPLACE}.zip",
-    "version": "2.15.19"
+    "version": "2.27.11"
   },
   "docker": {
     "process": "release",
@@ -17,17 +17,17 @@
     "archive": "sh",
     "url": "https://github.com/moby/moby/releases",
     "url-src": "https://raw.githubusercontent.com/docker/docker-install/master/install.sh",
-    "version": "25.0.3"
+    "version": "28.1.1"
   },
   "dotnet": {
     "process": "tags",
     "src-url-from": "url-src",
     "install": "script",
     "archive": "sh",
-    "max-version": "7.0",
+    "max-version": "9.0",
     "url": "https://github.com/dotnet/sdk/releases",
     "url-src": "https://dot.net/v1/dotnet-install.sh",
-    "version": "7.0.405"
+    "version": "9.0.203"
   },
   "gh-cli": {
     "process": "release",
@@ -35,7 +35,7 @@
     "install": "binary",
     "archive": "tar.gz",
     "url": "https://github.com/cli/cli/releases",
-    "version": "2.43.1"
+    "version": "2.72.0"
   },
   "gh-runner": {
     "process": "release",
@@ -44,7 +44,7 @@
     "archive": "tar.gz",
     "amd64": "x64",
     "url": "https://github.com/actions/runner/releases",
-    "version": "2.313.0"
+    "version": "2.323.0"
   },
   "git": {
     "process": "tags",
@@ -52,7 +52,7 @@
     "install": "make",
     "archive": "git",
     "url": "https://github.com/git/git.git",
-    "version": "2.44.0"
+    "version": "2.49.0"
   },
   "git-lfs": {
     "process": "release",
@@ -60,7 +60,7 @@
     "install": "binary",
     "archive": "tar.gz",
     "url": "https://github.com/git-lfs/git-lfs/releases",
-    "version": "3.4.1"
+    "version": "3.6.1"
   },
   "nodejs": {
     "process": "nodejs",
@@ -68,9 +68,9 @@
     "install": "binary",
     "amd64": "x64",
     "archive": "tar.gz",
-    "max-version": "16",
-    "url": "https://nodejs.org/download/release/latest-v16.x",
-    "version": "16.20.2"
+    "max-version": "20",
+    "url": "https://nodejs.org/download/release/latest-v20.x/",
+    "version": "20.19.1"
   },
   "pwsh": {
     "process": "release",
@@ -79,6 +79,6 @@
     "amd64": "x64",
     "archive": "tar.gz",
     "url": "https://github.com/PowerShell/PowerShell/releases",
-    "version": "7.4.1"
+    "version": "7.5.1"
   }
 }
