@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bullseye, debian-bookworm ]
+          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bookworm ]
         include:
           - os: ubuntu-noble-dotnet
             distro: ubuntu
