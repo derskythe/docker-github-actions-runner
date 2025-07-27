@@ -25,12 +25,11 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 
 ## Supported OS
 
-| **Distro**  |        **Version**        |                                                                                 **Latest build status**                                                                                  |
-|:-----------:|:-------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-|   Ubuntu    |       Noble (24.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-noble?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)   |
-|   Ubuntu    |       Jammy (22.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)   |
-|   Debian    |       Bookworm (12)       | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bookworm?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
-|   Debian    |       Bullseye (11)       | ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bullseye?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
+| **Distro**  |        **Version**        |                                                                                 **Latest build status**                                                                                   |
+|:-----------:|:-------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|   Ubuntu    |       Noble (24.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-noble?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)    |
+|   Ubuntu    |       Jammy (22.04)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/ubuntu-jammy?logoColor=white&logo=ubuntu&color=darkgreen&cacheSeconds=64000)    |
+|   Debian    |       Bookworm (12)       |  ![Docker Image Version (tag latest semver)](https://img.shields.io/docker/v/derskythe/github-runner-base/debian-bookworm?logoColor=white&logo=debian&color=darkgreen&cacheSeconds=64000) |
 
 ### Supported architectures
 
@@ -41,12 +40,12 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 ## Tag convention
 
 For example:
-`ubuntu-noble-2.323.0-31.1`
+`ubuntu-noble-2.327.1-31.1`
 
 The tag consists entirely of the following parts:
 
 - `ubuntu-noble` - distributive and version
-- `2.323.0` - version of [Actions Runner](https://github.com/actions/runner/releases)
+- `2.327.1` - version of [Actions Runner](https://github.com/actions/runner/releases)
 - `31.1` - internal build number
 
 ---
@@ -472,7 +471,6 @@ Currently, runners [do not support containerd](https://github.com/actions/runner
 | `ubuntu noble`    | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-ubuntu-noble/`                    | [ubuntu-noble](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=ubuntu-noble)                                                                                    | This is the latest build from noble (Rebuilt nightly and on master merges). Tags with `-ubuntu-noble` are included and created on [upstream tags](https://github.com/actions/runner/tags).       | Tags without an OS name are included. |
 | `ubuntu jammy`    | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-ubuntu-jammy/`                    | [ubuntu-jammy](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=ubuntu-jammy)                                                                                    | This is the latest build from jammy (Rebuilt nightly and on master merges). Tags with `-ubuntu-jammy` are included and created on [upstream tags](https://github.com/actions/runner/tags).       | Tags without an OS name are included. |
 | `debian bookworm` | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-debian-bookworm/`                 | [debian-bookworm](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=debian-bookworm)                                                                              | This is the latest build from bookworm (Rebuilt nightly and on master merges). Tags with `-debian-bookworm` are included and created on [upstream tags](https://github.com/actions/runner/tags). |                                       |
-| `debian bullseye` | `x86_64`,`arm64`        | `/\d\.\d{3}\.\d+-debian-bullseye/`                 | [debian-bullseye](https://hub.docker.com/r/derskythe/github-runner/tags?page=1&name=debian-bullseye)                                                                              | This is the latest build from bullseye (Rebuilt nightly and on master merges). Tags with `-debian-bullseye` are included and created on [upstream tags](https://github.com/actions/runner/tags). |                                       |
 
 
 These containers are built via GitHub Actions that [copy the dockerfile](https://github.com/derskythe/docker-github-actions-runner/blob/master/.github/workflows/deploy.yml#L47), changing the `FROM` and building to provide simplicity.
