@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bullseye, debian-bookworm, debian-bookworm-dotnet ]
+          [ ubuntu-noble-dotnet, ubuntu-noble, ubuntu-jammy, debian-bookworm, debian-bookworm-dotnet ]
         include:
           - os: ubuntu-noble-dotnet
             distro-version: 24.04
@@ -48,11 +48,6 @@ jobs:
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-          - os: debian-bullseye
-            distro-version: 11
-            distro: debian
-            codename: bullseye
-            docker-codename: bullseye
           - os: debian-bookworm
             distro-version: 12
             distro: debian
