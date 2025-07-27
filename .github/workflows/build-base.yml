@@ -45,10 +45,6 @@ jobs:
             distro: ubuntu
             codename: jammy
             docker-codename: jammy
-          - os: debian-bullseye
-            distro: debian
-            codename: bullseye
-            docker-codename: bullseye
           - os: debian-bookworm
             distro: debian
             codename: bookworm
