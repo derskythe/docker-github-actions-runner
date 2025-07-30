@@ -3,7 +3,7 @@ ARG BASE_IMAGE="derskythe/github-runner-base:ubuntu-noble"
 FROM ${BASE_IMAGE} AS base
 # hadolint ignore=DL3007
 
-ARG GH_RUNNER_VERSION="2.323.0"
+ARG GH_RUNNER_VERSION="2.327.1"
 ARG RUNNER_DIR="/actions-runner"
 ARG CACHE_HOSTED_TOOLS_DIRECTORY="${RUNNER_DIR}/hostedtoolcache"
 ARG CHOWN_USER="runner"
