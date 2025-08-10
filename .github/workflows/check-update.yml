@@ -8,7 +8,7 @@ on:
       - .github/actions/process-urls/action.yml
       - .github/helpers/process-urls.ps1
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 0 * * *"
 
 concurrency:
   group: check-update
