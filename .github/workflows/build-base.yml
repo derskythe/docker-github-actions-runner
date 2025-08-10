@@ -11,7 +11,7 @@ on:
       - Dockerfile.base-slim
       - .github/workflows/build-base.yml
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 0 * * *"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name }}
