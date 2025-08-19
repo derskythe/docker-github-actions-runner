@@ -62,7 +62,7 @@ jobs:
       TIMESTAMP: ''
     steps:
       - name: Copy Repo Files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set version by default
         shell: pwsh
@@ -182,7 +182,7 @@ jobs:
   #         echo "VERSION_NUMBER=${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}" >> $GITHUB_ENV
   #         echo 'FULL_TAG=${{ matrix.os }}-slim-${{ github.RUN_NUMBER }}.${{ github.RUN_ATTEMPT }}' >> $GITHUB_ENV
   #     - name: Copy Repo Files
-  #       uses: actions/checkout@v4
+  #       uses: actions/checkout@v5
   #     - name: Set up QEMU
   #       uses: docker/setup-qemu-action@v3
   #     - name: Set up Docker Buildx
