@@ -101,21 +101,21 @@ $Output = @{
 }
 
 if (($null -eq $AnotherName) -or ($AnotherName.Count -eq 0)) {
-    foreach ($Platform in $Platforms) {
+    foreach ($CurrentPlatform in $Platforms) {
         $Found = $false
 
         foreach ($Url in $DownloadUrls) {
-            if ($Url -match $Platform) {
+            if ($Url -match $CurrentPlatform) {
                 $Found = $true
-                $Output.Add($Platform, $Url)
-                DebugMessage $Platform, $Url
+                $Output.Add($CurrentPlatform, $Url)
+                DebugMessage $CurrentPlatform, $Url
                 break
             }
         }
 
         if (! $Found) {
-            $Output.$Platform = ''
-            DebugMessage $Platform, 'NONE!'
+            $Output.$CurrentPlatform = ''
+            DebugMessage $CurrentPlatform, 'NONE!'
         }
     }
 }
@@ -124,7 +124,7 @@ else {
     for ($Index = 0; $Index -lt $Platforms.Count; $Index++) {
         $AltPlatform = $AnotherName[$Index]
         DebugMessage 'AnotherNames', $AltPlatform
-        $Platform = $Platforms[$Index]
+        $CurrentPlatform = $Platforms[$Index]
 
         $Found = $false
         foreach ($Url in $DownloadUrls) {
@@ -135,25 +135,24 @@ else {
                 }
                 if (($Url -match $AltPlatform)) {
                     $Found = $true
-                    $Output.Add($Platform, $Url)
-                    DebugMessage $Platform, $Url
+                    $Output.Add($CurrentPlatform, $Url)
+                    DebugMessage $CurrentPlatform, $Url
                     break
                 }
             }
             else {
                 if (($Url -match $AltPlatform)) {
                     $Found = $true
-                    $Output.Add($Platform, $Url)
-                    DebugMessage $Platform, $Url
+                    $Output.Add($CurrentPlatform, $Url)
+                    DebugMessage $CurrentPlatform, $Url
                     break
                 }
             }
         }
 
         if (! $Found) {
-            $Output.$Platform = ''
-            DebugMessage $Platform
-            , 'NONE!'
+            $Output.$CurrentPlatform = ''
+            DebugMessage $CurrentPlatform, 'NONE!'
         }
     }
 }
