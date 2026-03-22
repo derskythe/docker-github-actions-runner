@@ -95,7 +95,7 @@ $LatestReleaseVersion = $Release.tag_name -replace '^\D+(\d+\.\d+\.\d+).*', '$1'
 DebugMessage $LatestReleaseVersion
 $Like = "*$( $Os )*$( $FileType )"
 
-$DownloadUrls = ($Release.assets | Where-Object browser_download_url -like $Like).browser_download_url
+$DownloadUrls = @(($Release.assets | Where-Object browser_download_url -like $Like).browser_download_url)
 $Output = @{
     LATEST_RELEASE_VERSION = $LatestReleaseVersion
 }
@@ -105,7 +105,7 @@ if (($null -eq $AnotherName) -or ($AnotherName.Count -eq 0)) {
         $Found = $false
 
         foreach ($Url in $DownloadUrls) {
-            if ($Url -match $CurrentPlatform) {
+            if ($Url -match [regex]::Escape($CurrentPlatform)) {
                 $Found = $true
                 $Output.Add($CurrentPlatform, $Url)
                 DebugMessage $CurrentPlatform, $Url
@@ -133,7 +133,7 @@ else {
                 if (($Url.Contains('fxdependent')) -or ($Url.Contains('alpine'))) {
                     continue
                 }
-                if (($Url -match $AltPlatform)) {
+                if (($Url -match [regex]::Escape($AltPlatform))) {
                     $Found = $true
                     $Output.Add($CurrentPlatform, $Url)
                     DebugMessage $CurrentPlatform, $Url
@@ -141,7 +141,7 @@ else {
                 }
             }
             else {
-                if (($Url -match $AltPlatform)) {
+                if (($Url -match [regex]::Escape($AltPlatform))) {
                     $Found = $true
                     $Output.Add($CurrentPlatform, $Url)
                     DebugMessage $CurrentPlatform, $Url
