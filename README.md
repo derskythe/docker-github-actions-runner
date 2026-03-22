@@ -2,7 +2,6 @@
 [![Create containers and deploy](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/build-image.yml/badge.svg?style=plastic)](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/build-image.yml)
 [![BASE build](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/build-base.yml/badge.svg?style=plastic)](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/build-base.yml)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/derskythe/docker-github-actions-runner/build-image.yml?logo=github&logoColor=darkgray&style=plastic)](https://github.com/derskythe/docker-github-actions-runner/actions)
-[![Check for updates](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/check-update.yml/badge.svg?event=schedule&style=plastic)](https://github.com/derskythe/docker-github-actions-runner/actions/workflows/check-update.yml)
 [![Docker Image Size (tag)](https://img.shields.io/docker/image-size/derskythe/github-runner/ubuntu-bionic?logo=docker&logoColor=white&style=plastic)](https://hub.docker.com/r/derskythe/github-runner/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=plastic)](https://opensource.org/licenses/MIT)
 ![Docker Pulls](https://img.shields.io/docker/pulls/derskythe/github-runner?style=plastic&logo=docker&cacheSeconds=64000&link=https%3A%2F%2Fhub.docker.com%2Frepository%2Fdocker%2Fderskythe%2Fgithub-runner)
@@ -40,12 +39,12 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 ## Tag convention
 
 For example:
-`ubuntu-noble-2.328.0-31.1`
+`ubuntu-noble-2.333.0 -31.1`
 
 The tag consists entirely of the following parts:
 
 - `ubuntu-noble` - distributive and version
-- `2.328.0` - version of [Actions Runner](https://github.com/actions/runner/releases)
+- `2.333.0 ` - version of [Actions Runner](https://github.com/actions/runner/releases)
 - `31.1` - internal build number
 
 ---
