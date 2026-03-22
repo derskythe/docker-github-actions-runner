@@ -445,7 +445,7 @@ try
                 $Msg = ('Compare: {0}' -f $FilesCompare)
                 Write-Information $Msg
                 Write-Host $Msg -Foreground Blue
-                if ($FilesCompare -eq 0)
+                if ($FilesCompare)
                 {
                     # Nothing to do here
                     continue
