@@ -71,7 +71,7 @@ jobs:
       TIMESTAMP: ''
     steps:
       - name: Copy Repo Files
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set version by default
         shell: pwsh
