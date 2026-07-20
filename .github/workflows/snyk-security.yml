@@ -119,7 +119,7 @@ jobs:
 
         # For Snyk Open Source you must first set up the development environment for your application's dependencies
         # For example for Node
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
             node-version: 16
         env:
