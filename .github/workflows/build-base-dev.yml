@@ -16,14 +16,11 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: dev-base-image-make
   cancel-in-progress: true
-
-permissions:
-  contents: read
-  packages: read
 
 jobs:
   base-make:
