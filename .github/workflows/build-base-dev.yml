@@ -18,6 +18,10 @@ concurrency:
   group: dev-base-image-make
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   base-make:
     runs-on: ubuntu-latest
