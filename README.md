@@ -39,12 +39,12 @@ This is a [fork](https://github.com/myoung34/docker-github-actions-runner).
 ## Tag convention
 
 For example:
-`ubuntu-noble-2.333.0 -31.1`
+`ubuntu-noble-2.339.0-31.1`
 
 The tag consists entirely of the following parts:
 
 - `ubuntu-noble` - distributive and version
-- `2.333.0 ` - version of [Actions Runner](https://github.com/actions/runner/releases)
+- `2.339.0` - version of [Actions Runner](https://github.com/actions/runner/releases)
 - `31.1` - internal build number
 
 ---
